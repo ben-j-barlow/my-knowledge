@@ -69,3 +69,4 @@ Anthropic's [agentic analytics](agentic-analytics.md) stack applies this pattern
 - [The Expensive-Loop Problem](expensive-loop-problem.md) — when iteration is expensive, this pattern needs budgets and strategy checks
 - [Agentic Engineering: A General How-To Guide](../../outputs/data-n-ai/2026-11-09-agentic-engineering-how-to-guide.md)
 - [Codex](../entities/codex.md)
+- [Agentic Verification](agentic-verification.md) — which oracles (E2E, property, differential) make the validate phase trustworthy; fast deterministic loops

@@ -90,3 +90,11 @@ grep "^## \[" wiki/log.md | grep "ingest"       # all ingests
 ## [2026-11-09] ingest | data-n-ai | The Expensive-Loop Problem (frmsaul) — raw renamed to 2026-10-13-the-expensive-loop-problem.md; incl. inferred SWE implications; backlinks added to ralph-loop, iterative-repair-loops, premature-completion-declaration, human-in-the-loop, harness-evolution, harness-engineering, inference-gap
 
 ## [2026-11-09] query | data-n-ai | Guide: general agentic engineering how-to (merges Expensive-Loop + Inference Gap + established wiki practices) → outputs/data-n-ai/2026-11-09-agentic-engineering-how-to-guide.md
+
+## [2026-11-30] ingest | data-n-ai | Critical Thinking When Agents Do the Work (Addy Osmani) — raw renamed to 2026-11-03-critical-thinking-when-agents-do-the-work.md; new concept cognitive-surrender; updated addy-osmani, human-in-the-loop, premature-completion-declaration, agentic-engineering how-to guide ([CT] tag, Step 6 items 6–11)
+
+## [2026-11-30] ingest | data-n-ai | Comprehension Debt — the hidden cost of AI generated code (Addy Osmani) — raw renamed to 2026-03-14-comprehension-debt-hidden-cost-of-ai-generated-code.md; new concept comprehension-debt; updated cognitive-surrender, addy-osmani, how-to guide (Step 4 item 4, Step 6 item 11)
+
+## [2026-11-30] ingest | data-n-ai | Critical Thinking during the age of AI (Addy Osmani) — raw renamed to 2025-11-21-critical-thinking-during-the-age-of-ai.md; source page only (generic, folded into cognitive-surrender as earlier framing); updated addy-osmani, how-to guide Step 2
+
+## [2026-11-30] ingest | data-n-ai | Agentic Verification (Addy Osmani) — raw renamed to 2026-10-14-agentic-verification.md; new concept agentic-verification; updated premature-completion-declaration, ralph-loop, cognitive-surrender, addy-osmani, overview, how-to guide (Step 4 items 8-9)

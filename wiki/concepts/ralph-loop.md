@@ -70,3 +70,5 @@ The Ralph Loop is a **cheap-loop** tool. "Re-prompt until the tests pass" works 
 - [Human-in-the-Loop](human-in-the-loop.md)
 - [Chris Riccomini](../entities/chris-riccomini.md)
 - [Source: Plan Mode All the Time](../sources/plan-mode-substrait-de-role.md)
+
+See also [Agentic Verification](agentic-verification.md): what makes the external test gate worth trusting (E2E/property/differential oracles; fast, deterministic loops so the agent doesn't learn to retry).

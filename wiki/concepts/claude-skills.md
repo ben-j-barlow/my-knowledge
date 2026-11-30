@@ -116,3 +116,4 @@ The design rule that most directly echoes this knowledge base's own architecture
 - [Source: Rebuilding Data Engineering with Harness Engineering](../sources/harness-engineering-agentic-data-engineering.md)
 - [Source: RRSI — Regularized Recursive Self-Improvement of Agent Harnesses](../sources/rrsi-regularized-recursive-self-improvement.md)
 - [Source: Audit Your Agent Files](../sources/audit-your-agent-files.md)
+- [Agentic Verification](agentic-verification.md) — a maintained skill/CLI that launches, drives and observes the app plus a user-POV feature map, so the agent can verify for itself

@@ -87,3 +87,4 @@ assert all(foreign_key in upstream_table)
 - [[agents-in-data-engineering]] — WAP is the canonical safe deployment for agent-written pipelines
 - [[self-healing-pipelines]] — cascading recovery; WAP is the first gate
 - [[harness-engineering]] — WAP as an implementation of sign-off gates 5 and 6
+- [[agentic-verification]] — differential testing (old vs new output) as an audit-step pattern (inferred)

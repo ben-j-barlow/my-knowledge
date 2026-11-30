@@ -100,3 +100,4 @@ Context engineering is the connective tissue under several patterns already in t
 - [The Inference Gap](inference-gap.md)
 - [Agentic Engineering Under Variable Inference](agentic-engineering-under-variable-inference.md)
 - [Source: The Inference Gap](../sources/the-inference-gap.md)
+- [Agentic Verification](agentic-verification.md) — terse, specific test output as context hygiene (unwanted output costs attention every turn)

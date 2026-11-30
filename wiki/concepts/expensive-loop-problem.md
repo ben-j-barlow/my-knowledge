@@ -63,3 +63,5 @@ The article's own answer for humans, and the transferable one for harness design
 - [Iterative Repair Loops](iterative-repair-loops.md)
 - [Human-in-the-Loop](human-in-the-loop.md)
 - [LLM Limitations](llm-limitations.md)
+- [Agentic Verification](agentic-verification.md) — cheap-loop tooling: fast deterministic oracles; making loops cheaper
+- [Cognitive Surrender](cognitive-surrender.md) — human review decay is worst where feedback is slow

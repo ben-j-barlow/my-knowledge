@@ -63,3 +63,4 @@ Anthropic's March 2026 three-agent (planner/generator/evaluator) experiment buil
 - [Premature Completion Declaration](premature-completion-declaration.md) — the failure mode sprint contracts and evaluator rubrics are designed to prevent
 - [Feature Lists](feature-lists.md) — the state-machine analogue for agent task scope
 - [Source: Lecture 11 — Making the Agent's Runtime Observable](../sources/lecture-11-runtime-observability.md)
+- [Agentic Verification](agentic-verification.md) — agent-facing test oracles; failure output that says what broke

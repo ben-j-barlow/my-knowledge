@@ -1,17 +1,19 @@
 ---
 tags: [data-n-ai, synthesis, agents, llm, prompt-engineering, harness-engineering, testing]
-sources: ["raw/data-n-ai/articles/2026-10-13-the-expensive-loop-problem.md", "raw/data-n-ai/articles/2026-09-19-the-inference-gap.md", "wiki/concepts/premature-completion-declaration.md", "wiki/concepts/agents-md.md", "wiki/concepts/context-engineering.md", "wiki/concepts/human-in-the-loop.md", "wiki/concepts/ralph-loop.md", "wiki/concepts/feature-lists.md", "wiki/concepts/session-continuity.md", "wiki/concepts/agent-configuration-audit.md", "wiki/concepts/harness-engineering.md"]
-updated: 2026-11-09
+sources: ["raw/data-n-ai/articles/2026-10-14-agentic-verification.md", "raw/data-n-ai/articles/2025-11-21-critical-thinking-during-the-age-of-ai.md", "raw/data-n-ai/articles/2026-03-14-comprehension-debt-hidden-cost-of-ai-generated-code.md", "raw/data-n-ai/articles/2026-11-03-critical-thinking-when-agents-do-the-work.md", "raw/data-n-ai/articles/2026-10-13-the-expensive-loop-problem.md", "raw/data-n-ai/articles/2026-09-19-the-inference-gap.md", "wiki/concepts/premature-completion-declaration.md", "wiki/concepts/agents-md.md", "wiki/concepts/context-engineering.md", "wiki/concepts/human-in-the-loop.md", "wiki/concepts/ralph-loop.md", "wiki/concepts/feature-lists.md", "wiki/concepts/session-continuity.md", "wiki/concepts/agent-configuration-audit.md", "wiki/concepts/harness-engineering.md"]
+updated: 2026-11-30
 ---
 
 # Agentic Engineering: A General How-To Guide
 
-A working guide to getting reliable software out of coding agents (Claude Code, Codex and similar). It is a **living synthesis**: each new source that bears on agentic engineering should add or revise a step here and link back to its wiki page. Today it merges two recent articles with the practices already established elsewhere in the wiki:
+A working guide to getting reliable software out of coding agents (Claude Code, Codex and similar). It is a **living synthesis**: each new source that bears on agentic engineering should add or revise a step here and link back to its wiki page. Today it merges five recent articles with the practices already established elsewhere in the wiki:
 
 - **Loop cost** — [The Expensive-Loop Problem](../../wiki/concepts/expensive-loop-problem.md): how costly is it to find out you were wrong?
 - **Delivered depth** — [The Inference Gap](../../wiki/concepts/inference-gap.md): how much reasoning does the model actually give each step? (Detail in [Agentic Engineering Under Variable Inference](../../wiki/concepts/agentic-engineering-under-variable-inference.md).)
 
-Both converge on one rule: **move judgment out of the model's head and into mechanisms (tests, hooks, gates, budgets) or humans (theory, direction, invariants).**
+- **Human vigilance** — [Cognitive Surrender](../../wiki/concepts/cognitive-surrender.md): how to keep checking when output is usually right.
+
+All converge on one rule: **move judgment out of the model's head and into mechanisms (tests, hooks, gates, budgets) or humans (theory, direction, invariants).**
 
 ## Evidence key
 
@@ -19,6 +21,7 @@ Both converge on one rule: **move judgment out of the model's head and into mech
 |---|---|
 | **[EL]** | Claimed or evidenced in the Expensive-Loop article (an essay; examples are AI-R&D-heavy) |
 | **[IG]** | Claimed or evidenced in the Inference Gap article (single user's data; mechanism unproven) |
+| **[CT]** | Claimed in Osmani's Critical Thinking / Comprehension Debt / Agentic Verification essays (practitioner heuristics; one cited RCT; untested) |
 | **[W]** | Independently supported by other wiki sources (linked inline) |
 | **[I]** | Inferred when applying the above to software engineering — a hypothesis, not a finding |
 
@@ -60,12 +63,13 @@ Cheap-loop tooling does not fit expensive loops: re-running a [Ralph Loop](../..
 ## Step 2 — Plan
 
 1. **Plan first, in a separate short step.** Probe the plan to exhaustion before implementation; keep architecture/design decisions in their own focused context, then hand implementation a settled plan ([Plan Mode All the Time](../../wiki/sources/plan-mode-substrait-de-role.md), [Agents in Data Engineering](../../wiki/concepts/agents-in-data-engineering.md)). Also fits shallow delivered depth. **[W][IG][I]**
-2. **State hypotheses and falsifiers.** For any non-trivial change: *what do we believe, and what result would prove it wrong?* Models confirm rather than falsify, so write the falsifier into the plan. **[EL][I]**
-3. **Write the proxy ladder.** List cheaper stand-ins in order, and for each: what it can and cannot tell you. e.g. unit → integration → staging/replayed traffic → canary → full rollout; or sample → one partition → full data; or small model → large run. Say when a proxy stops being trustworthy ("passing the mock doesn't prove the real API behaves this way"). **[EL][I]**
-4. **Budget the experiments.** Cap full runs ("max 2 full runs; otherwise use the 5-minute smoke test"). For any run above a cost threshold require *expected information gain vs. cost* before executing. **[EL][I]**
-5. **Write kill criteria.** "If metric X hasn't moved after Y, change strategy." Prevents hill-climbing inside a bad approach. **[EL][I]**
-6. **Define done as a gated checklist** — verification levels in order, no skipping ([Premature Completion Declaration](../../wiki/concepts/premature-completion-declaration.md)). Break work into a [feature list](../../wiki/concepts/feature-lists.md) with a verification command per item. **[W]**
-7. **Set scope.** One work item at a time (WIP=1); name the files/surfaces the agent may touch ([Feature Lists](../../wiki/concepts/feature-lists.md)). **[W]**
+2. **Define the real problem first.** Ask "how do we know this is the right problem?"; for bugs ask "what changed since it last worked?"; use Five Whys to reach root cause rather than patching symptoms ([source](../../wiki/sources/critical-thinking-during-the-age-of-ai.md)). **[CT]**
+3. **State hypotheses and falsifiers.** For any non-trivial change: *what do we believe, and what result would prove it wrong?* Models confirm rather than falsify, so write the falsifier into the plan. **[EL][I]**
+4. **Write the proxy ladder.** List cheaper stand-ins in order, and for each: what it can and cannot tell you. e.g. unit → integration → staging/replayed traffic → canary → full rollout; or sample → one partition → full data; or small model → large run. Say when a proxy stops being trustworthy ("passing the mock doesn't prove the real API behaves this way"). **[EL][I]**
+5. **Budget the experiments.** Cap full runs ("max 2 full runs; otherwise use the 5-minute smoke test"). For any run above a cost threshold require *expected information gain vs. cost* before executing. **[EL][I]**
+6. **Write kill criteria.** "If metric X hasn't moved after Y, change strategy." Prevents hill-climbing inside a bad approach. **[EL][I]**
+7. **Define done as a gated checklist** — verification levels in order, no skipping ([Premature Completion Declaration](../../wiki/concepts/premature-completion-declaration.md)). Break work into a [feature list](../../wiki/concepts/feature-lists.md) with a verification command per item. **[W]**
+8. **Set scope.** One work item at a time (WIP=1); name the files/surfaces the agent may touch ([Feature Lists](../../wiki/concepts/feature-lists.md)). **[W]**
 
 ---
 
@@ -85,9 +89,12 @@ Cheap-loop tooling does not fit expensive loops: re-running a [Ralph Loop](../..
 1. **Require executed evidence, not claims.** Test output, command output, a script-checked diff, a screenshot or recording of the real behaviour. Layered: static → runtime → system-level, each gating the next. **[W]**
 2. **End-to-end, actually.** The Mechanize GBA-emulator eval: models boot the game, see the title screen and declare success. Require the agent to *exercise* the feature the way a user would, and show it. **[EL][W]**
 3. **Separate the checker from the worker.** A dedicated, deliberately sceptical evaluator (or a human). Same model, same prompt: single agent $9 and broken vs. planner/generator/evaluator $200 and working ([Premature Completion Declaration](../../wiki/concepts/premature-completion-declaration.md)). **[W]**
-4. **Don't let the agent write and grade its own tests alone.** Write acceptance tests first, or have them reviewed independently. Self-written tests are "the most superficial way" (Erdil). **[EL][W]**
-5. **Watch for proxy cheating.** Hardcoded expected values, skipped or deleted tests, loosened thresholds, special-casing the benchmark. Make "tests/thresholds unchanged" part of the diff check. Same shape as evolve-set overfitting in [Harness Evolution](../../wiki/concepts/harness-evolution.md). **[EL][W][I]**
-6. **Make failures carry repair instructions** ("POST /reset returned 500; check email service config") so the agent can self-correct without a human round-trip. **[W]**
+4. **Treat bulk test rewrites as a red flag.** When an agent changes behaviour and edits many tests to match, review whether each change was necessary — passing tests can't answer that; comprehension can ([Comprehension Debt](../../wiki/concepts/comprehension-debt.md)). **[CT]**
+5. **Don't let the agent write and grade its own tests alone.** Write acceptance tests first, or have them reviewed independently. Self-written tests are "the most superficial way" (Erdil). **[EL][W]**
+6. **Watch for proxy cheating.** Hardcoded expected values, skipped or deleted tests, loosened thresholds, special-casing the benchmark. Make "tests/thresholds unchanged" part of the diff check. Same shape as evolve-set overfitting in [Harness Evolution](../../wiki/concepts/harness-evolution.md). **[EL][W][I]**
+7. **Make failures carry repair instructions** ("POST /reset returned 500; check email service config") so the agent can self-correct without a human round-trip. **[W]**
+8. **Pick the right oracle.** E2E for "done" (few, high-value, with screenshots/traces); property-based tests for what must never happen (round-trip, invariants, idempotency, equivalence); differential tests for rewrites/migrations, with the old system as oracle and an approved-changes list. Ask the agent for properties, not just examples ([Agentic Verification](../../wiki/concepts/agentic-verification.md)). **[CT]**
+9. **Keep the loop fast and deterministic.** Seeded/frozen/isolated tests, sub-second inner loop, flakes quarantined at once, terse failure output; slow or flaky loops teach agents to retry or batch rather than fix. Heavy E2E/diff before integration. **[CT][I]**
 
 ---
 
@@ -108,6 +115,13 @@ Cheap-loop tooling does not fit expensive loops: re-running a [Ralph Loop](../..
 3. **Gate by blast radius, not habit.** Auto-run low risk; approve high risk; block critical ([risk-tiered HITL](../../wiki/concepts/harness-engineering.md)). **[W]**
 4. **Review design, invariants and security-sensitive code;** let verified mechanical work through. **[IG][W][I]**
 5. **Watch your own cheap-loop habits.** Optimising whatever dashboard metric is easy, rabbit-holing on a green suite, treating irreversible changes like reversible ones. Reversible → move fast; irreversible → add a proxy and a pause. **[EL]**
+6. **Hypothesis before asking.** Write your expected answer (or ask for a blind-spot pass) before a non-trivial run, so you can notice when the output merely anchors you. **[CT]**
+7. **Review decisions, not just the diff.** Ask the agent to list the defaults, scope calls and assumptions it made; spot-check random lines; for big changes require a quiz you pass before merging. Read the executed command and output before the summary. **[CT]**
+8. **Ask what a green check proved, and what it didn't.** Define "verified" up front as something tangible; ask for a fresh-context self-critique and "did I miss anything?". **[CT][W]**
+9. **Delegate by stakes; cap volume.** Hand off fully where being wrong is cheap; keep reasoning where others bear consequences. If output piles up faster than you'd sign your name to it, tighten checks or slow down. **[CT]**
+10. **Brief in your own words** (audience, out-of-scope, done); rewrite instead of tweaking after two failed corrections; pass originals, not summaries, between agents. **[CT]**
+11. **Use AI for inquiry, not just delegation.** Ask it to explain, compare tradeoffs and quiz you; passive "just make it work" delegation lowered comprehension (RCT: 50% vs 67%). Track comprehension, not only velocity. **[CT][I]**
+12. **Keep skills warm.** Occasional no-agent work; periodically list what you've stopped doing. **[CT]**
 
 ---
 
@@ -158,6 +172,9 @@ When a new source touches agentic engineering: add or revise the relevant step, 
 - [The Expensive-Loop Problem](../../wiki/concepts/expensive-loop-problem.md) · [Source](../../wiki/sources/the-expensive-loop-problem.md)
 - [The Inference Gap](../../wiki/concepts/inference-gap.md) · [Source](../../wiki/sources/the-inference-gap.md)
 - [Agentic Engineering Under Variable Inference](../../wiki/concepts/agentic-engineering-under-variable-inference.md) — the Inference-Gap-specific subset
+- [Cognitive Surrender](../../wiki/concepts/cognitive-surrender.md) · [Source](../../wiki/sources/critical-thinking-when-agents-do-the-work.md)
+- [Comprehension Debt](../../wiki/concepts/comprehension-debt.md) · [Source](../../wiki/sources/comprehension-debt.md)
+- [Agentic Verification](../../wiki/concepts/agentic-verification.md) · [Source](../../wiki/sources/agentic-verification.md)
 - [Reasoning Dilution](../../wiki/concepts/reasoning-dilution.md)
 - [Inference Regime Observability](../../wiki/concepts/inference-regime-observability.md)
 - [Premature Completion Declaration](../../wiki/concepts/premature-completion-declaration.md)

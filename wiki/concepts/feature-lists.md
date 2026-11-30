@@ -96,3 +96,4 @@ In `AGENTS.md`/`CLAUDE.md` terms this is a one-line work rule: *"Work on one fea
 - [Premature Completion Declaration](premature-completion-declaration.md)
 - [Source: Lecture 08 — Use Feature Lists to Constrain What the Agent Does](../sources/lecture-08-feature-lists.md)
 - [Source: Lecture 07 — Draw Clear Task Boundaries for Agents](../sources/lecture-07-task-boundaries.md)
+- [Agentic Verification](agentic-verification.md) — what to put in a feature's verification command: E2E / property / differential oracles, fast and deterministic

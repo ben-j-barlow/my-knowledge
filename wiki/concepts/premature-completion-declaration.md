@@ -1,7 +1,7 @@
 ---
 tags: [data-n-ai, concept, agents, prompt-engineering, testing]
-sources: [wiki/sources/lecture-09-premature-completion.md, "raw/data-n-ai/articles/2026-09-19-the-inference-gap.md", "raw/data-n-ai/articles/2026-10-13-the-expensive-loop-problem.md"]
-updated: 2026-11-09
+sources: [wiki/sources/lecture-09-premature-completion.md, "raw/data-n-ai/articles/2026-09-19-the-inference-gap.md", "raw/data-n-ai/articles/2026-10-13-the-expensive-loop-problem.md", "raw/data-n-ai/articles/2026-11-03-critical-thinking-when-agents-do-the-work.md", "raw/data-n-ai/articles/2026-10-14-agentic-verification.md"]
+updated: 2026-11-30
 ---
 
 # Premature Completion Declaration
@@ -95,3 +95,11 @@ The only variable was harness structure, not model capability.
 - [Agentic Engineering Under Variable Inference](agentic-engineering-under-variable-inference.md)
 - [The Expensive-Loop Problem](expensive-loop-problem.md) — shallow self-written tests as the verification-side face of "no theory, no falsification"
 - [Agentic Engineering: A General How-To Guide](../../outputs/data-n-ai/2026-11-09-agentic-engineering-how-to-guide.md)
+
+## Human-Side Mirror
+
+The human can also declare victory too early: "did the check turn green?" replaces "is there evidence?", and a test written with the same mistake as the feature passes. [Cognitive Surrender](cognitive-surrender.md) (Osmani): define "verified" up front, read the executed command and output before the agent's summary, and ask what a green check proved and what it didn't.
+
+## Constructive Counterpart
+
+[Agentic Verification](agentic-verification.md) lists the independent oracles (E2E, property, differential) that give the harness something stronger than the agent's self-report, and the loop-design properties (fast, deterministic) that keep agents from learning to retry instead of fix.

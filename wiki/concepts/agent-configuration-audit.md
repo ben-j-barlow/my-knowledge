@@ -113,3 +113,5 @@ Not thousands of tokens per prompt. Only skill **names and descriptions** are al
 - [Source: Audit Your Agent Files](../sources/audit-your-agent-files.md)
 - [Reasoning Dilution](reasoning-dilution.md)
 - [The Inference Gap](inference-gap.md)
+- [Cognitive Surrender](cognitive-surrender.md) — recording why output missed the bar in config/hooks/tests ("taste compounds")
+- [Agentic Verification](agentic-verification.md) — encode agent mistakes as tests

@@ -70,3 +70,4 @@ PROGRESS.md is human-legible but not enforced — nothing stops a session from w
 - [Feature Lists](feature-lists.md)
 - [Human-in-the-Loop](human-in-the-loop.md)
 - [Source: Lecture 05 — Keeping Context Alive Across Sessions](../sources/lecture-05-context-continuity.md)
+- [Comprehension Debt](comprehension-debt.md) — decision logs (DECISIONS.md) as one way to rebuild understanding for humans, not just agents (inferred)

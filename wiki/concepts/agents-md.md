@@ -147,3 +147,4 @@ This is one instance of the broader [Ralph Loop](ralph-loop.md) / [Human-in-the-
 - [Source: A Good AGENTS.md Is a Model Upgrade](../sources/good-agents-md-model-upgrade.md)
 - [Source: How to Build Your AGENTS.md (2026)](../sources/how-to-build-agents-md.md)
 - [Source: Audit Your Agent Files](../sources/audit-your-agent-files.md)
+- [Comprehension Debt](comprehension-debt.md) — intent/rationale capture as an antidote to unexplained agent-written code (inferred)
