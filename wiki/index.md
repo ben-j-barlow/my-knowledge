@@ -17,26 +17,6 @@ To filter by topic in Obsidian, use a Dataview query (see bottom of this file).
 | [Codex](entities/codex.md) | OpenAI's agentic coding CLI; supports headless/programmatic use with structured JSON output schemas | data-n-ai, entity, agents |
 | [OpenAI](entities/openai.md) | Creator of GPT models, Codex, Responses API, and Evals API | data-n-ai, entity |
 | [Source: Build Iterative Repair Loops with Codex](sources/codex-iterative-repair-loops.md) | OpenAI Cookbook: 3-phase closed-loop repair agent with structured handoffs and per-iteration audit trail | data-n-ai, source, agents |
-| [HBM](concepts/hbm.md) | High Bandwidth Memory: stacked DRAM for AI accelerators; supply dynamics, generations HBM3E→HBM4E, market structure | investing, data-n-ai, concept, hbm |
-| [Advanced Packaging](concepts/advanced-packaging.md) | CoWoS, SoIC, TC bonders, hybrid bonding — the integration techniques placing memory next to logic in AI chips | investing, data-n-ai, concept, advanced-packaging |
-| [AI Semiconductor Supply Chain](concepts/ai-semiconductor-supply-chain.md) | Physical stack powering AI compute: HBM → logic die → advanced packaging → EUV; concentration risks and hyperscaler co-investment | investing, data-n-ai, concept, ai-infra |
-| [TSMC](entities/tsmc.md) | World's dominant contract foundry; leading at 3nm/N2; CoWoS >98% yield; ≥10x capacity vs. nearest competitor at advanced nodes | investing, entity, foundry |
-| [SK Hynix](entities/sk-hynix.md) | World's largest HBM supplier; ~57% market share; ~$948B market cap (May 2026); 2026 supply sold out; supplies ~2/3 of Nvidia Vera Rubin HBM4 | investing, data-n-ai, entity, hbm |
-| [Samsung Electronics](entities/samsung-electronics.md) | South Korean conglomerate; ~40% global DRAM share; first to ship HBM4 (Feb 2026); crossed $1T market cap May 6; 50k+ worker strike threatened May 21 | investing, data-n-ai, entity, hbm |
-| [HANMI Semiconductor](entities/hanmi-semiconductor.md) | South Korean semiconductor equipment firm; #1 global TC bonder market share; establishing Hanmi USA in San Jose 2026 | investing, entity, advanced-packaging |
-| [Rocket Lab](entities/rocket-lab.md) | US aerospace; Electron operational, Neutron nearing first flight; Q1 2026 revenue +63% to $200M; vertically integrating via acquisitions | investing, entity, space |
-| [Tesla](entities/tesla.md) | EV/AV/robotics platform; Piper Sandler SOTP: ~$400/share ex-Optimus; Musk: "80% of Tesla's value will be Optimus" | investing, data-n-ai, entity, ev, robotics |
-| [Eos Energy](entities/eos-energy.md) | Zinc-based BESS company; Q1 2026 revenue +445%; Cerberus Capital $100M partnership → bankability milestone | investing, entity, energy-storage |
-| [IonQ](entities/ionq.md) | Trapped-ion quantum computing; 2026 guidance $260–270M revenue, >100% organic growth; trades at ~72x sales | investing, entity, quantum-computing |
-| [Nebius Group](entities/nebius-group.md) | AI cloud infrastructure; Q1 AI cloud revenue +841% YoY; 4 GW+ contracted data center power for 2026; broke ground on US gigawatt-scale AI factory | investing, data-n-ai, entity, ai-infra |
-| [Source: BofA Buy TSMC May 2026](sources/tsmc-bofa-buy-may2026.md) | BofA reiterates Buy on TSMC; N2 2 quarters ahead of schedule; competitors at 1/8 TSMC capacity at 3nm | investing, source, semiconductors |
-| [Source: Tesla Optimus Piper Sandler](sources/tesla-optimus-piper-sandler.md) | Piper Sandler SOTP assigns ~$400/share to 17 non-Optimus Tesla lines; Optimus treated as free optionality | investing, source, robotics |
-| [Source: Hanmi USA Expansion](sources/hanmi-usa-expansion.md) | HANMI establishing San Jose subsidiary; HBM4 ramp driving TC bonder order concentration in Q2 2026 | investing, source, advanced-packaging |
-| [Source: Rocket Lab Q1 2026](sources/rocket-lab-q1-2026.md) | Rocket Lab Q1 revenue $200M +63%; Q2 guidance 12% above consensus; record backlog; Neutron nearing first flight | investing, source, space |
-| [Source: Samsung HBM4 + Strike](sources/samsung-hbm4-shipments-strike.md) | Samsung first to ship HBM4; 50k+ worker strike May 21–June 7; DRAM prices +90% Q1; worst shortage in 15 years | investing, data-n-ai, source, hbm |
-| [Source: SK Hynix Near $1T](sources/sk-hynix-near-trillion.md) | SK Hynix ~$948B market cap, 9x in 2 years; "structural counterparty to AI"; memory bandwidth = binding constraint for inference | investing, data-n-ai, source, hbm |
-| [Source: SK Hynix ATH + Co-Financing](sources/sk-hynix-cofinancing.md) | Microsoft/Google/Amazon offering to co-finance ASML EUV machines at SK Hynix; Q1 operating margin 72%; M15X timeline pulled forward | investing, data-n-ai, source, hbm |
-| [Source: Eos Energy Q1 2026](sources/eos-energy-q1-2026.md) | Eos Energy Q1 revenue +445%; Cerberus Capital JV with $100M and 2 GWh supply deal — bankability milestone | investing, source, energy-storage |
 | [Agentic Inference](concepts/agentic-inference.md) | Distinct workload profile: long context overflows HBM into DRAM, CPU active for every tool call, 10–50x compute vs human sessions; no purpose-built hardware yet; delivered reasoning per call varies | data-n-ai, concept, agents, ai-infra |
 | [Event-Driven Architecture](concepts/event-driven-architecture.md) | Decoupled producers/consumers via durable event logs; topics, partitions, consumer groups, schema registry, DLQ; when to use (and when not to) | data-n-ai, concept, streaming, etl |
 | [Data Ingestion](concepts/data-ingestion.md) | Three approaches: managed connectors, event streaming, custom pipelines; tradeoffs, hidden costs, decision framework | data-n-ai, concept, etl, pipelines |
@@ -61,11 +41,6 @@ To filter by topic in Obsidian, use a Dataview query (see bottom of this file).
 | [Source: Lakehouse Statistics and Query Planning](sources/lakehouse-statistics-query-planning.md) | Structural vs statistical metadata; sketch types; Iceberg/Delta optional-stats problem; FloeDB Floecat/FloeScan solution | data-n-ai, source, etl, pipelines |
 | [Source: AI Org Operating Model](sources/ai-org-operating-model.md) | Eric Weber: technical × operating stacks multiply; operating transformation 6 components; manager-as-router dissolving | data-n-ai, source, agents |
 | [Source: Spark Join Strategies](sources/spark-join-strategies.md) | Three join strategies; Spark sort/merge default is wrong for most workloads; Photon 2–20x faster; query hints; 10MB threshold problem | data-n-ai, source, etl, pipelines |
-| [Equity Duration](concepts/equity-duration.md) | How much of a stock's value is in future vs current cash flows; longer duration = greater sensitivity to rising discount rates | investing, concept, valuation, macro, equities |
-| [Equity Risk Premium](concepts/equity-risk-premium.md) | Earnings yield minus risk-free rate; S&P near zero and Nasdaq/Mag 7 negative as of May 2026 | investing, concept, valuation, macro, equities |
-| [US-China Tech Rivalry](concepts/us-china-tech-rivalry.md) | Structural US-China competition across semiconductors, AI, rare earths, Taiwan; Trump-Xi May 2026 summit was cosmetic; structural risks unresolved | investing, concept, macro, geopolitics, semiconductors |
-| [Nvidia](entities/nvidia.md) | Dominant AI GPU maker; CUDA + NVLink + hardware moat; archetype long-duration growth stock; primary customer of TSMC and SK Hynix HBM | investing, data-n-ai, entity, semiconductors, ai-infra |
-| [Source: Treasury Yields Are Testing The AI Equity Rally](sources/treasury-yields-testing-ai-equity-rally.md) | Agar Capital: rising yields compress ERP to near-zero/negative for AI equities; SOX at 25x vs 19x historical; semiconductor vulnerability to discount rate | investing, source, macro, equities, valuation, semiconductors, geopolitics |
 | [Grounded Theory](concepts/grounded-theory.md) | Qualitative research methodology: build theory from data via open → axial → selective coding; structurally hard for agents due to evolving evaluation criteria | data-n-ai, concept, agents, prompt-engineering |
 | [Human-in-the-Loop](concepts/human-in-the-loop.md) | HITL in agentic workflows: direction-setting (memo) feedback outperforms artifact-level (code) review; timing and abstraction level determine leverage | data-n-ai, concept, agents, prompt-engineering |
 | [Substrait](concepts/substrait.md) | Cross-language relational algebra serialization; expresses physical + logical operators unlike SQL; proposed as a more token-efficient, optimization-capable LLM query interface | data-n-ai, concept, etl, pipelines, llm |
@@ -78,10 +53,6 @@ To filter by topic in Obsidian, use a Dataview query (see bottom of this file).
 | [Augment Code](entities/augment-code.md) | Enterprise AI dev platform; Auggie CLI, Context Engine (semantic index/MCP), Intent (living specs); AuggieBench eval; publisher of both AGENTS.md studies | data-n-ai, entity, agents |
 | [Source: A Good AGENTS.md Is a Model Upgrade](sources/good-agents-md-model-upgrade.md) | Augment AuggieBench study: best files = Haiku→Opus jump, worst worse than none; patterns that work and the overexploration/surrounding-docs traps; discovery rates | data-n-ai, source, agents, prompt-engineering |
 | [Source: How to Build Your AGENTS.md (2026)](sources/how-to-build-agents-md.md) | How-to anchored on ETH Zurich study; non-inferable-only rule, core sections, modular org, ~20% cost + prompt caching; auto-generate=negative ROI | data-n-ai, source, agents, prompt-engineering, llm |
-| [Prediction-Market Arbitrage](concepts/prediction-market-arbitrage.md) | Forecast-revision edge in Polymarket weather markets: react to public-data revisions before market reprices; resolution mechanics (station/whole-degree/observed) > forecasting; agent-swarm execution | investing, data-n-ai, concept, agents, prediction-markets |
-| [Kimi](entities/kimi.md) | Moonshot's Kimi 2.6 Agent Swarm: claimed 300 parallel sub-agents, 1,500+ tool calls/session, 4.5× faster; LLM as parallel research machine (vendor claims) | data-n-ai, entity, agents, llm |
-| [Polymarket](entities/polymarket.md) | Crypto prediction market; weather markets resolve on observed Wunderground station data (whole °F, no post-finalization revisions), not forecasts; ~$2.6M/165 contracts | investing, entity, prediction-markets |
-| [Source: Kimi 2.6 Agent Swarm + Polymarket Weather Markets](sources/kimi-polymarket-weather-arbitrage.md) | Promotional X thread; durable content = forecast-revision edge + Polymarket resolution mechanics + parallel-agent research/snapshot-detect-notes pipeline | investing, data-n-ai, source, agents, prediction-markets |
 | [Guide: How to Write a Good AGENTS.md](../outputs/data-n-ai/how-to-write-agents-md.md) | Reusable master template + guidance: stakes, the non-inferable rule, six core sections, 7 patterns, failure modes, copy-paste skeleton with blank project slots | data-n-ai, synthesis, agents, prompt-engineering |
 | [Hive-Style Data Lake Limitations](concepts/hive-style-data-lake-limitations.md) | Seven structural problems with directory-based partitioning: file discovery doesn't scale, partition changes require rewrites, no snapshot isolation, schema evolution is fragile, append-only design, no time travel | data-n-ai, concept, etl, pipelines, lakehouse |
 | [Apache Iceberg](concepts/apache-iceberg.md) | Metadata architecture (not file format); column IDs + snapshots + manifest statistics solve hive limitations; ACID transactions + time travel + partition evolution without rewrites; Polaris catalog now top-level Apache project | data-n-ai, concept, etl, pipelines, lakehouse |
@@ -188,26 +159,10 @@ To filter by topic in Obsidian, use a Dataview query (see bottom of this file).
 
 Filter by topic (requires Obsidian Dataview plugin):
 
-**Investing pages**
-```dataview
-TABLE summary, tags
-FROM "wiki"
-WHERE contains(tags, "investing")
-SORT file.name ASC
-```
-
 **Data & AI pages**
 ```dataview
 TABLE summary, tags
 FROM "wiki"
 WHERE contains(tags, "data-n-ai")
-SORT file.name ASC
-```
-
-**Cross-topic pages (tagged with both topics)**
-```dataview
-TABLE summary, tags
-FROM "wiki"
-WHERE contains(tags, "investing") AND contains(tags, "data-n-ai")
 SORT file.name ASC
 ```

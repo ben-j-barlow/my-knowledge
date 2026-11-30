@@ -50,7 +50,5 @@ A detailed breakdown of the three distinct AI workloads — training, human infe
 
 ## Related Wiki Pages
 
-- [HBM](../concepts/hbm.md)
 - [Agentic Inference](../concepts/agentic-inference.md)
-- [AI Semiconductor Supply Chain](../concepts/ai-semiconductor-supply-chain.md)
 - [Iterative Repair Loops](../concepts/iterative-repair-loops.md)

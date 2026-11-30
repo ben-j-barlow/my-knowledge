@@ -5,7 +5,7 @@ Download a web article to raw/<topic>/articles/ as markdown.
 Usage:
     python scripts/ingest_url.py <url> <topic> [--date YYYY-MM-DD] [--slug custom-slug]
 
-Topics: investing, ai-coding, data-engineering
+Topics: data-n-ai
 
 Dependencies:
     pip install requests html2text beautifulsoup4
@@ -26,7 +26,7 @@ except ImportError:
     print("Missing dependencies. Run: pip install requests html2text beautifulsoup4")
     sys.exit(1)
 
-VALID_TOPICS = {"investing", "ai-coding", "data-engineering"}
+VALID_TOPICS = {"data-n-ai"}
 REPO_ROOT = Path(__file__).parent.parent
 
 

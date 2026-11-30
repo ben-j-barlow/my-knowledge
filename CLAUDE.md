@@ -6,12 +6,9 @@ This is the operating manual for this repository. Read it at the start of every 
 
 ## Purpose
 
-A personal knowledge base covering three research topics:
+A personal knowledge base covering one research topic:
 
-- **Investing** — valuation frameworks, macro, equity research, notable investors, books, datasets
 - **Data & AI** — LLM APIs, coding agents, prompt engineering, benchmarks, data pipelines, orchestration, storage, streaming, transformation, MLOps
-
-These topics overlap deliberately. A page on quant strategies using ML belongs to both `investing` and `data-n-ai`. Cross-topic synthesis is a feature, not a problem.
 
 ---
 
@@ -29,10 +26,9 @@ Three layers:
 
 ```
 raw/
-  investing/articles/     # Web clips, blog posts  (YYYY-MM-DD-slug.md)
-  investing/papers/       # Research papers, notes
-  investing/assets/       # Downloaded images referenced by raw docs
-  data-n-ai/...
+  data-n-ai/articles/     # Web clips, blog posts  (YYYY-MM-DD-slug.md)
+  data-n-ai/papers/       # Research papers, notes
+  data-n-ai/assets/       # Downloaded images referenced by raw docs
 
 wiki/
   index.md                # Global catalog — one row per page, with tags
@@ -43,8 +39,7 @@ wiki/
   sources/                # One summary page per raw source
 
 outputs/
-  investing/              # Q&A answers, slides, charts
-  data-n-ai/
+  data-n-ai/              # Q&A answers, slides, charts
 ```
 
 ---
@@ -54,10 +49,7 @@ outputs/
 Every wiki page has YAML frontmatter. Tags fall into three categories.
 
 ### Topic tags (≥1 required)
-- `investing`
 - `data-n-ai`
-
-Assign all that apply. Cross-topic pages are encouraged.
 
 ### Type tags (exactly 1 required)
 - `concept` — an idea, technique, or framework
@@ -66,7 +58,7 @@ Assign all that apply. Cross-topic pages are encouraged.
 - `synthesis` — a filed query answer or analysis
 
 ### Subtopic tags (optional, grow organically)
-Add freely as the wiki grows. Examples: `valuation`, `llm`, `rag`, `agents`, `etl`, `pipelines`, `streaming`, `macro`, `equities`, `benchmarks`, `prompt-engineering`
+Add freely as the wiki grows. Examples: `llm`, `rag`, `agents`, `etl`, `pipelines`, `streaming`, `benchmarks`, `prompt-engineering`
 
 ### Example frontmatter
 ```yaml
@@ -179,7 +171,7 @@ Valuable outputs (analyses, comparisons, synthesized connections) should be file
 Each entry in `wiki/log.md` starts with a consistent prefix for easy grepping:
 
 ```
-## [YYYY-MM-DD] ingest | investing | Buffett 2024 Annual Letter
+## [YYYY-MM-DD] ingest | data-n-ai | Example Source Title
 ## [YYYY-MM-DD] query | data-n-ai | How do RAG pipelines work at scale?
 ## [YYYY-MM-DD] lint | all | health-check
 ```
@@ -187,7 +179,7 @@ Each entry in `wiki/log.md` starts with a consistent prefix for easy grepping:
 Useful greps:
 ```bash
 grep "^## \[" wiki/log.md | tail -10          # last 10 operations
-grep "^## \[" wiki/log.md | grep "investing"   # all investing operations
+grep "^## \[" wiki/log.md | grep "data-n-ai"   # all data-n-ai operations
 grep "^## \[" wiki/log.md | grep "ingest"      # all ingests
 ```
 

@@ -62,8 +62,6 @@ Training caused the **first HBM supercycle** in 2023–2024. Agentic inference, 
 
 ## See Also
 
-- [HBM](hbm.md)
-- [AI Semiconductor Supply Chain](ai-semiconductor-supply-chain.md)
 - [Iterative Repair Loops](iterative-repair-loops.md)
 - [Source: AI Economics Part 2](../sources/ai-economics-part2.md)
 - [The Inference Gap](inference-gap.md)

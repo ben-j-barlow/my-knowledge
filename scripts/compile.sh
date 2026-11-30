@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Print the ingest prompt for a raw source file.
 # Usage: ./scripts/compile.sh <topic> <filename>
-# Example: ./scripts/compile.sh investing 2026-05-14-buffett-letter.md
+# Example: ./scripts/compile.sh data-n-ai 2026-05-14-article-slug.md
 
 set -euo pipefail
 
@@ -10,7 +10,7 @@ FILE=${2:-}
 
 if [[ -z "$TOPIC" || -z "$FILE" ]]; then
   echo "Usage: ./scripts/compile.sh <topic> <filename>"
-  echo "Topics: investing, ai-coding, data-engineering"
+  echo "Topics: data-n-ai"
   exit 1
 fi
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Print a lint/health-check prompt for Claude Code.
 # Usage: ./scripts/health_check.sh [topic]
-# Example: ./scripts/health_check.sh investing
+# Example: ./scripts/health_check.sh data-n-ai
 # Example: ./scripts/health_check.sh       (lints all topics)
 
 set -euo pipefail

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Print a Q&A prompt for Claude Code.
 # Usage: ./scripts/qa.sh "your question" [topic]
-# Example: ./scripts/qa.sh "Compare DCF and comps valuation" investing
+# Example: ./scripts/qa.sh "Compare Iceberg and DuckLake" data-n-ai
 # Example: ./scripts/qa.sh "What RAG approaches are in the wiki?"
 
 set -euo pipefail
@@ -11,7 +11,7 @@ TOPIC=${2:-}
 
 if [[ -z "$QUESTION" ]]; then
   echo "Usage: ./scripts/qa.sh \"your question\" [topic]"
-  echo "Topics (optional): investing, ai-coding, data-engineering"
+  echo "Topics (optional): data-n-ai"
   exit 1
 fi
 
