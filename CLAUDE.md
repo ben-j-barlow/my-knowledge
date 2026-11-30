@@ -185,6 +185,17 @@ grep "^## \[" wiki/log.md | grep "ingest"      # all ingests
 
 ---
 
+## Publishing
+
+The wiki is published as a Quartz site via GitHub Pages: https://ben-j-barlow.github.io/my-knowledge/ (linked from the "brain" item in the personal site's navbar).
+
+- `.github/workflows/deploy-site.yml` runs on push to `main` when `wiki/**` or `site/**` change. It clones Quartz (pinned tag), runs `site/prep.py`, builds, and deploys.
+- `site/prep.py` is the publish filter: it skips `wiki/log.md` and any page with `publish: false` in frontmatter, makes `overview.md` the home page and `index.md` the `/catalog` page, and turns links into `raw/`, `outputs/` and `Clippings/` into plain text (those folders are never published).
+- Only `wiki/` is published. To keep a page private, add `publish: false` to its frontmatter.
+- Local preview: `python3 -I site/prep.py wiki <quartz>/content`, copy `quartz.config.default.yaml` to `quartz.config.yaml`, then `npx quartz build --serve` in the Quartz clone.
+
+---
+
 ## Schema Evolution
 
 This file is a living document. Update it when:

@@ -1,0 +1,66 @@
+name: Deploy knowledge base site
+
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**", "site/**", ".github/workflows/deploy-site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  QUARTZ_REF: v5.3.1
+  BASE_URL: ben-j-barlow.github.io/my-knowledge
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone Quartz
+        run: git clone --depth 1 --branch "$QUARTZ_REF" https://github.com/jackyzha0/quartz.git "$RUNNER_TEMP/quartz"
+
+      - name: Prepare content (drop log/private pages, strip raw/outputs links)
+        run: python3 -I site/prep.py wiki "$RUNNER_TEMP/quartz/content"
+
+      - name: Configure Quartz
+        working-directory: ${{ runner.temp }}/quartz
+        run: |
+          cp quartz.config.default.yaml quartz.config.yaml
+          sed -i "s|pageTitle: Quartz 5|pageTitle: Ben's Knowledge Base|" quartz.config.yaml
+          sed -i "s|baseUrl: quartz.jzhao.xyz|baseUrl: $BASE_URL|" quartz.config.yaml
+          sed -i "s|provider: plausible|provider: null|" quartz.config.yaml
+          grep -nE "pageTitle:|baseUrl:|provider:" quartz.config.yaml
+
+      - name: Build
+        working-directory: ${{ runner.temp }}/quartz
+        run: |
+          npm ci
+          npx quartz build
+          rm -f public/CNAME   # Quartz emits one for the bare host; not wanted on a project page
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
